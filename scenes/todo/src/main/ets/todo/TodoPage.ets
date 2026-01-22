@@ -1,23 +1,19 @@
 import { AvoidArea, TodoItem } from '@ohos_agcit/daily_schedule_component_lib';
-// Mock: AddTodoTaskBuilder 已删除（第二十六组）
-// import { addTodoTaskBuilder } from './builder/AddTodoTaskBuilder';
+import { addTodoTaskBuilder } from './builder/AddTodoTaskBuilder';
 import { TodoDataManager } from '../mock/TodoDataManager';
 import { ExtInfo, FilterInfo, TodoListTabInfo } from '../mock/TitleDataManager';
 import { TodoTitleBar } from './components/TodoTitleBar';
-// Mock: TodoInfoVM 已删除（第二十六组）
-// import { AddTodoVM, UpdateTodoPlanTimeVM } from '../mock/TodoInfoVM';
+import { AddTodoVM, UpdateTodoPlanTimeVM } from '../mock/TodoInfoVM';
 import { TodoSectionList } from './components/TodoSectionList';
 import { StatusFilterEnum } from '../enum/FilterEnum';
 import { AppStorageV2 } from '@kit.ArkUI';
 
 @ComponentV2
 export struct TodoPage {
-  // Mock: AddTodoVM 已删除（第二十六组）
-  // addVM: AddTodoVM = AddTodoVM.instance
+  addVM: AddTodoVM = AddTodoVM.instance
   dataManager: TodoDataManager = TodoDataManager.instance
   statusManager: FilterInfo = FilterInfo.instance
-  // Mock: UpdateTodoPlanTimeVM 已删除（第二十六组）
-  // updateTodoInfo: UpdateTodoPlanTimeVM = UpdateTodoPlanTimeVM.instance
+  updateTodoInfo: UpdateTodoPlanTimeVM = UpdateTodoPlanTimeVM.instance
   todoListTabInfo: TodoListTabInfo = TodoListTabInfo.instance
   extInfo: ExtInfo = ExtInfo.instance
   @Local avoidArea: AvoidArea = AppStorageV2.connect(AvoidArea, () => new AvoidArea(0, 0))!;
@@ -25,8 +21,7 @@ export struct TodoPage {
   @Local deleteTaskID: string = '';
 
   aboutToAppear(): void {
-    // Mock: AddTodoVM 已删除（第二十六组）
-    // this.restoreData()
+    this.restoreData()
     // 为测试加载 Mock 数据
     if (this.dataManager.allTasks.length === 0) {
       const mockTodos = this.dataManager.loadMockTodos();
@@ -34,27 +29,25 @@ export struct TodoPage {
     }
   }
   
-  // Mock: AddTodoVM 已删除（第二十六组）
-  // save() {
-  //   this.dataManager.addTask(
-  //     new TodoItem(
-  //       '',
-  //       this.addVM.title,
-  //       this.addVM.selectedTime,
-  //       this.addVM.repetitionType,
-  //       this.addVM.reminderType,
-  //       this.addVM.priorityType,
-  //       false))
-  // }
+  save() {
+    this.dataManager.addTask(
+      new TodoItem(
+        '',
+        this.addVM.title,
+        this.addVM.selectedTime,
+        this.addVM.repetitionType,
+        this.addVM.reminderType,
+        this.addVM.priorityType,
+        false))
+  }
 
-  // Mock: AddTodoVM 已删除（第二十六组）
-  // restoreData() {
-  //   this.addVM.title = ''
-  //   this.addVM.selectedTime = new Date()
-  //   this.addVM.repetitionType = 0
-  //   this.addVM.reminderType = 0
-  //   this.addVM.priorityType = 0
-  // }
+  restoreData() {
+    this.addVM.title = ''
+    this.addVM.selectedTime = new Date()
+    this.addVM.repetitionType = 0
+    this.addVM.reminderType = 0
+    this.addVM.priorityType = 0
+  }
 
   build() {
     Column() {
@@ -122,36 +115,37 @@ export struct TodoPage {
           .width('100%')
         }
 
-        // Mock: AddTodoTaskBuilder 已删除（第二十六组），移除添加功能
-        // Image($r('app.media.icon_add'))
-        //   .height(44)
-        //   .width(44)
-        //   .onClick(() => {
-        //     this.restoreData()
-        //     this.isShowAddTodoSheet = !this.isShowAddTodoSheet
-        //   })
-        //   .zIndex(2)
-        //   .position({ x: '80%', y: '85%' })
-        //   .bindSheet($$this.isShowAddTodoSheet, addTodoTaskBuilder({
-        //     onConfirm: () => {
-        //       if (this.addVM.title === '') {
-        //         this.getUIContext().getPromptAction().showToast({
-        //           message: '内容不能为空',
-        //           alignment: Alignment.Bottom
-        //         })
-        //         return
-        //       }
-        //       this.save()
-        //       this.isShowAddTodoSheet = !this.isShowAddTodoSheet;
-        //     },
-        //     onClose: () => {
-        //       this.isShowAddTodoSheet = !this.isShowAddTodoSheet;
-        //     }
-        //   }), {
-        //     height: SheetSize.LARGE,
-        //     preferType: SheetType.BOTTOM,
-        //     showClose: false
-        //   })
+
+        Image($r('app.media.icon_add'))
+          .height(44)
+          .width(44)
+          .id('add_todo_button')
+          .onClick(() => {
+            this.restoreData()
+            this.isShowAddTodoSheet = !this.isShowAddTodoSheet
+          })
+          .zIndex(2)
+          .position({ x: '80%', y: '85%' })
+          .bindSheet($$this.isShowAddTodoSheet, addTodoTaskBuilder({
+            onConfirm: () => {
+              if (this.addVM.title === '') {
+                this.getUIContext().getPromptAction().showToast({
+                  message: '内容不能为空',
+                  alignment: Alignment.Bottom
+                })
+                return
+              }
+              this.save()
+              this.isShowAddTodoSheet = !this.isShowAddTodoSheet;
+            },
+            onClose: () => {
+              this.isShowAddTodoSheet = !this.isShowAddTodoSheet;
+            }
+          }), {
+            height: SheetSize.LARGE,
+            preferType: SheetType.BOTTOM,
+            showClose: false
+          })
       }
       .align(Alignment.TopStart)
       .height('90%')
@@ -163,3 +157,5 @@ export struct TodoPage {
     .backgroundColor($r('sys.color.background_secondary'))
   }
 }
+
+

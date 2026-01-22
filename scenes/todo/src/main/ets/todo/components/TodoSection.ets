@@ -4,17 +4,14 @@ import { DateUtils, FormatUtil, ThemeController } from '@ohos_agcit/daily_schedu
 // Mock: LeftSwipeButtonBuilder 已删除（第二十三组）
 // import { leftSwipeButtonBuilder } from '../builder/LeftSwipeButtonBuilder';
 import { PriorityEnum } from '../../enum/TodoItemEnum';
-// Mock: UpdateTodoPlanTimeVM 已删除（第二十六组）
-// import { UpdateTodoPlanTimeVM } from '../../mock/TodoInfoVM';
+import { UpdateTodoPlanTimeVM } from '../../mock/TodoInfoVM';
 import { AppStorageV2, curves } from '@kit.ArkUI';
 import { ConfigurationConstant } from '@kit.AbilityKit';
 import { BreakpointType, GlobalInfoModel } from '@ohos_agcit/daily_schedule_utils';
-import { resourceManager } from '@kit.LocalizationKit';
 
 @ComponentV2
 export struct TodoSection {
-  // Mock: UpdateTodoPlanTimeVM 已删除（第二十六组）
-  // vm: UpdateTodoPlanTimeVM = UpdateTodoPlanTimeVM.instance
+  vm: UpdateTodoPlanTimeVM = UpdateTodoPlanTimeVM.instance
   dataManager: TodoDataManager = TodoDataManager.instance
   themeController: ThemeController = ThemeController.instance;
   controller: Scroller = new Scroller()

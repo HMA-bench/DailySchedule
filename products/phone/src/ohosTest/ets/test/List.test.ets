@@ -3,6 +3,7 @@ import todoPageUITest from './TodoPage.test';
 import todoSectionListUITest from './TodoSectionList.test';
 import todoSectionUITest from './TodoSection_UI.test';
 import todoTitleBarUITest from './TodoTitleBar_UI.test';
+import addTodoTaskUITest from './AddTodoTask_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -10,4 +11,5 @@ export default function testsuite() {
   todoSectionListUITest();
   todoSectionUITest();
   todoTitleBarUITest();
+  addTodoTaskUITest();
 }
