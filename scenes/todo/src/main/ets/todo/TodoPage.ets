@@ -7,8 +7,7 @@ import { ExtInfo, FilterInfo, TodoListTabInfo } from '../mock/TitleDataManager';
 // import { TodoTitleBar } from './components/TodoTitleBar';
 // Mock: TodoInfoVM 已删除（第二十六组）
 // import { AddTodoVM, UpdateTodoPlanTimeVM } from '../mock/TodoInfoVM';
-// Mock: TodoSectionList 已删除（第二十八组）
-// import { TodoSectionList } from './components/TodoSectionList';
+import { TodoSectionList } from './components/TodoSectionList';
 import { StatusFilterEnum } from '../enum/FilterEnum';
 import { AppStorageV2 } from '@kit.ArkUI';
 
@@ -26,6 +25,16 @@ export struct TodoPage {
   @Local isShowAddTodoSheet: boolean = false;
   @Local deleteTaskID: string = '';
 
+  aboutToAppear(): void {
+    // Mock: AddTodoVM 已删除（第二十六组）
+    // this.restoreData()
+    // 为测试加载 Mock 数据
+    if (this.dataManager.allTasks.length === 0) {
+      const mockTodos = this.dataManager.loadMockTodos();
+      mockTodos.forEach(item => this.dataManager.addTask(item));
+    }
+  }
+  
   // Mock: AddTodoVM 已删除（第二十六组）
   // save() {
   //   this.dataManager.addTask(
@@ -61,12 +70,41 @@ export struct TodoPage {
 
       Stack() {
         if (this.dataManager.allTasks.length !== 0) {
-          // Mock: TodoSectionList 已删除（第二十八组），使用空Column代替
-          Column() {
-            Text('待办列表')
-          }
-          .width('100%')
-          .height('100%')
+          TodoSectionList({
+            params: [
+              {
+                label: $r('app.string.todo_section_today'),
+                data: this.dataManager.todayTasks,
+                isShow:
+                [StatusFilterEnum.ALL].indexOf(this.todoListTabInfo.statusIndex) !== -1
+              },
+              {
+                label: $r('app.string.todo_section_tomorrow'),
+                data: this.dataManager.tomorrowTasks,
+                isShow:
+                [StatusFilterEnum.ALL].indexOf(this.todoListTabInfo.statusIndex) !== -1
+              },
+              {
+                label: $r('app.string.todo_section_all'),
+                data: this.dataManager.allNotCompleteTasks,
+                isShow:
+                [StatusFilterEnum.ALL].indexOf(this.todoListTabInfo.statusIndex) !== -1
+              },
+              {
+                label: $r('app.string.todo_section_complete'),
+                data: this.dataManager.finishedTasks,
+                isShow:
+                this.extInfo.isShowFinished &&
+                  [StatusFilterEnum.ALL, StatusFilterEnum.FINISHED].indexOf(this.todoListTabInfo.statusIndex) !== -1
+              },
+              {
+                label: $r('app.string.todo_section_expire'),
+                data: this.dataManager.expiredTasks,
+                isShow:
+                [StatusFilterEnum.ALL, StatusFilterEnum.EXPIRED].indexOf(this.todoListTabInfo.statusIndex) !== -1
+              }
+            ]
+          })
         } else {
           Column() {
             Column() {
