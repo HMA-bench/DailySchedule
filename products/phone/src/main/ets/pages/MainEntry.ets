@@ -1,8 +1,7 @@
 import { CommonConstants, MainEntryVM } from '@ohos_agcit/daily_schedule_common_lib';
 import { TAB_LIST } from '../constants/Constants';
 import { TabListItem } from '../types/Types';
-// Mock: TodoPage deleted (twenty-ninth group: todo main page)
-// import { TodoPage } from '@ohos_agcit/daily_schedule_todo';
+import { TodoPage } from '@ohos_agcit/daily_schedule_todo';
 // Mock: CalendarPage deleted (twelfth group: calendar main page)
 // import { CalendarPage } from '@ohos_agcit/daily_schedule_calendar';
 // Mock: MinePage deleted (seventeenth group: mine main page)
@@ -25,8 +24,7 @@ struct MainEntry {
       Column() {
         Tabs({ barPosition: BarPosition.End, index: this.vm.curIndex }) {
           TabContent() {
-            // Mock: TodoPage deleted (twenty-ninth group: todo main page)
-            Text('Mock TodoPage')
+            TodoPage()
           }
           .tabBar(this.tabBarBuilder(TAB_LIST[0], 0));
 
