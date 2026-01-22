@@ -1,0 +1,1 @@
+// Mock: MinePage deleted (seventeenth group: mine main page)
