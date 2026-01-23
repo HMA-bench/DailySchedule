@@ -1,9 +1,8 @@
 // Mock: SegmentButton 和 TimelineBar 组件已被删除（第十八组）
 // Mock: YearCalendar 组件已删除（第十九组）
 // Mock: MonthWeekCalendar 组件已删除（第二十组）
-// Mock: CalendarVM 已删除（第二十一组）
 import { CalendarButtonType } from '../types/Types';
-// import { CalendarVM, MockViewTypeEnum } from 'calendar_component';
+import { CalendarVM, ViewTypeEnum } from 'calendar_component';
 import { LayoutUtil } from '../utils/LayoutUtil';
 import { TimeLineConstants } from '../constant/CalendarConstant';
 import { TodoDataManager, TodoSectionList } from '@ohos_agcit/daily_schedule_todo';
@@ -15,30 +14,6 @@ import { Utils } from '../utils/Utils';
 import { ConfigurationConstant } from '@kit.AbilityKit';
 import { BreakpointType, GlobalInfoModel } from '@ohos_agcit/daily_schedule_utils';
 import dayjs from 'dayjs';
-
-// Mock: CalendarVM - 已删除（第二十一组）
-enum MockViewTypeEnum {
-  MONTH = 0,
-  WEEK = 1,
-  DAY = 2,
-  YEAR = 3,
-  MONTH_DETAIL = 4
-}
-
-// Mock: CalendarVM - 已删除（第二十一组）
-@ObservedV2
-class MockCalendarVM {
-  @Trace selectDate: dayjs.Dayjs = dayjs()
-  @Trace viewType: number = MockViewTypeEnum.MONTH
-  static _instance: MockCalendarVM | null = null
-
-  static get instance() {
-    if (!MockCalendarVM._instance) {
-      MockCalendarVM._instance = new MockCalendarVM()
-    }
-    return MockCalendarVM._instance
-  }
-}
 
 // Mock: SegmentController - 原组件已删除（第十八组）
 @ObservedV2
@@ -63,7 +38,7 @@ export struct CalendarPage {
   dataManager: TodoDataManager = TodoDataManager.instance
   controller: Scroller = new Scroller()
   themeController: ThemeController = ThemeController.instance;
-  vm: MockCalendarVM = MockCalendarVM.instance;
+  vm: CalendarVM = CalendarVM.instance;
   // 避让区域
   @Local avoidArea: AvoidArea = AppStorageV2.connect(AvoidArea, () => new AvoidArea(0, 0))!;
   // 断点控制器 
@@ -106,11 +81,11 @@ export struct CalendarPage {
    */
   @Monitor('vm.viewType')
   onViewTypeChange() {
-    if (this.vm.viewType === MockViewTypeEnum.MONTH) {
+    if (this.vm.viewType === ViewTypeEnum.MONTH) {
       this.segmentController.updateActiveIndex(CalendarButtonType.MONTH)
       return;
     }
-    if (this.vm.viewType === MockViewTypeEnum.WEEK) {
+    if (this.vm.viewType === ViewTypeEnum.WEEK) {
       this.segmentController.updateActiveIndex(CalendarButtonType.WEEK)
       return;
     }
@@ -132,23 +107,23 @@ export struct CalendarPage {
   onButtonChange(index: number) {
     console.log(String(index))
     if (this.segmentController.activeIndex === CalendarButtonType.YEAR &&
-      this.vm.viewType !== MockViewTypeEnum.YEAR) {
-      getContext(this).eventHub.emit('viewTypeChange', MockViewTypeEnum.YEAR);
+      this.vm.viewType !== ViewTypeEnum.YEAR) {
+      getContext(this).eventHub.emit('viewTypeChange', ViewTypeEnum.YEAR);
       return
     }
     if (this.segmentController.activeIndex === CalendarButtonType.MONTH &&
-      this.vm.viewType !== MockViewTypeEnum.MONTH) {
-      getContext(this).eventHub.emit('viewTypeChange', MockViewTypeEnum.MONTH);
+      this.vm.viewType !== ViewTypeEnum.MONTH) {
+      getContext(this).eventHub.emit('viewTypeChange', ViewTypeEnum.MONTH);
       return
     }
     if (this.segmentController.activeIndex === CalendarButtonType.WEEK &&
-      this.vm.viewType !== MockViewTypeEnum.WEEK) {
-      getContext(this).eventHub.emit('viewTypeChange', MockViewTypeEnum.WEEK);
+      this.vm.viewType !== ViewTypeEnum.WEEK) {
+      getContext(this).eventHub.emit('viewTypeChange', ViewTypeEnum.WEEK);
       return
     }
     if (this.segmentController.activeIndex === CalendarButtonType.DAY &&
-      this.vm.viewType !== MockViewTypeEnum.DAY) {
-      getContext(this).eventHub.emit('viewTypeChange', MockViewTypeEnum.DAY);
+      this.vm.viewType !== ViewTypeEnum.DAY) {
+      getContext(this).eventHub.emit('viewTypeChange', ViewTypeEnum.DAY);
       return
     }
   }
@@ -245,7 +220,7 @@ export struct CalendarPage {
           .fontSize(14)
           .fontColor($r('sys.color.font_secondary'))
           .backgroundColor($r('sys.color.interactive_pressed'))
-          .visibility(this.vm.viewType === MockViewTypeEnum.YEAR ? Visibility.Visible : Visibility.None)
+          .visibility(this.vm.viewType === ViewTypeEnum.YEAR ? Visibility.Visible : Visibility.None)
 
         // 月周视图
         // Mock: MonthWeekCalendar 组件已删除（第二十组），使用 Text 占位
@@ -256,7 +231,7 @@ export struct CalendarPage {
           .fontSize(14)
           .fontColor($r('sys.color.font_secondary'))
           .backgroundColor($r('sys.color.interactive_pressed'))
-          .visibility(this.vm.viewType !== MockViewTypeEnum.YEAR ? Visibility.Visible : Visibility.None)
+          .visibility(this.vm.viewType !== ViewTypeEnum.YEAR ? Visibility.Visible : Visibility.None)
       }
       .padding({
         left: 16,
@@ -267,7 +242,7 @@ export struct CalendarPage {
       // 待办列表
       if ((this.segmentController.activeIndex === CalendarButtonType.MONTH ||
         this.segmentController.activeIndex === CalendarButtonType.WEEK) &&
-        this.vm.viewType !== MockViewTypeEnum.MONTH_DETAIL) {
+        this.vm.viewType !== ViewTypeEnum.MONTH_DETAIL) {
         TodoSectionList({
           params: [
             {
