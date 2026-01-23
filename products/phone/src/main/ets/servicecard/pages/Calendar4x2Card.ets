@@ -121,8 +121,7 @@ struct Calendar4x2Card {
         abilityName: this.abilityName,
         params: {
           message: this.message,
-          // Mock: CalendarPage deleted (twelfth group: calendar main page)
-          targetPage: 'NonExistentPage'
+          targetPage: 'CalendarPage'
         }
       });
     })

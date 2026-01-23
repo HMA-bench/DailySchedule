@@ -2,8 +2,7 @@ import { CommonConstants, MainEntryVM } from '@ohos_agcit/daily_schedule_common_
 import { TAB_LIST } from '../constants/Constants';
 import { TabListItem } from '../types/Types';
 import { TodoPage } from '@ohos_agcit/daily_schedule_todo';
-// Mock: CalendarPage deleted (twelfth group: calendar main page)
-// import { CalendarPage } from '@ohos_agcit/daily_schedule_calendar';
+import { CalendarPage } from '@ohos_agcit/daily_schedule_calendar';
 // Mock: MinePage deleted (seventeenth group: mine main page)
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
 import { AppStorageV2 } from '@kit.ArkUI';
@@ -29,8 +28,7 @@ struct MainEntry {
           .tabBar(this.tabBarBuilder(TAB_LIST[0], 0));
 
           TabContent() {
-            // Mock: CalendarPage deleted (twelfth group: calendar main page)
-            Text('Mock CalendarPage')
+            CalendarPage()
           }
           .tabBar(this.tabBarBuilder(TAB_LIST[1], 1));
 
