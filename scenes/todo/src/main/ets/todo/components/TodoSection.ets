@@ -1,8 +1,7 @@
 import { CustomIcon, TodoItem } from '@ohos_agcit/daily_schedule_component_lib';
 import { TodoDataManager } from '../../mock/TodoDataManager';
 import { DateUtils, FormatUtil, ThemeController } from '@ohos_agcit/daily_schedule_common_lib';
-// Mock: LeftSwipeButtonBuilder 已删除（第二十三组）
-// import { leftSwipeButtonBuilder } from '../builder/LeftSwipeButtonBuilder';
+import { leftSwipeButtonBuilder } from '../builder/LeftSwipeButtonBuilder';
 import { PriorityEnum } from '../../enum/TodoItemEnum';
 import { UpdateTodoPlanTimeVM } from '../../mock/TodoInfoVM';
 import { AppStorageV2, curves } from '@kit.ArkUI';
@@ -94,20 +93,20 @@ export struct TodoSection {
               .borderRadius(16)
               .justifyContent(FlexAlign.Start)
               .alignItems(VerticalAlign.Top)
+              .id(`todo_item_${item.title}`)
             }
             .transition(TransitionEffect.OPACITY
               .combine(TransitionEffect.translate({ x: 0, y: 100 }))
               .animation({ curve: curves.springMotion(), delay: 30 * index }))
-            // Mock: leftSwipeButtonBuilder 已删除（第二十三组），移除swipeAction
-            // .swipeAction({
-            //   end: {
-            //     builder: leftSwipeButtonBuilder(() => {
-            //       this.onDelete(item.taskID)
-            //     }, () => {
-            //       this.onModify(item.taskID)
-            //     })
-            //   }
-            // })
+            .swipeAction({
+              end: {
+                builder: leftSwipeButtonBuilder(() => {
+                  this.onDelete(item.taskID)
+                }, () => {
+                  this.onModify(item.taskID)
+                })
+              }
+            })
           }, (item: string, index: number) => JSON.stringify(item))
         }
         .width('100%')
