@@ -1,6 +1,5 @@
 import { SheetCallbacks } from '../../types/Types';
-// Mock: DatePickerComponent 已删除（第二十五组）
-// import { DatePickerComponent } from '../components/DateTimePicker';
+import { DatePickerComponent } from '../components/DateTimePicker';
 // Mock: MenuBuilder 已删除（第二十三组）
 // import { menuBuilder } from '../builder/MenuBuilder';
 import { CustomIcon } from '@ohos_agcit/daily_schedule_component_lib';
@@ -139,10 +138,9 @@ export struct AddTodoTaskSheet {
       .height('15%')
       .backgroundColor($r('sys.color.background_primary'))
 
-      // Mock: DatePickerComponent 已删除（第二十五组）
-      // DatePickerComponent()
-      //   .margin({ top: '5%' })
-      //   .width('90%')
+      DatePickerComponent()
+        .margin({ top: '5%' })
+        .width('90%')
 
       Column() {
         Row() {

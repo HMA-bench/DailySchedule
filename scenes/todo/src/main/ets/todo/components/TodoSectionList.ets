@@ -2,8 +2,7 @@ import { TodoDataManager } from '../../mock/TodoDataManager';
 import { TodoSection } from '../components/TodoSection';
 import { ExtInfo, FilterInfo } from '../../mock/TitleDataManager';
 import { UpdateTodoPlanTimeVM } from '../../mock/TodoInfoVM';
-// Mock: DatePickerUpdater 已删除（第二十五组）
-// import { DatePickerUpdater } from '../components/DatePickerUpdater';
+import { DatePickerUpdater } from '../components/DatePickerUpdater';
 import { SectionParam } from '../../types/Types';
 import { AppStorageV2 } from '@kit.ArkUI';
 import { BreakpointType, GlobalInfoModel } from '@ohos_agcit/daily_schedule_utils';
@@ -152,8 +151,7 @@ export struct TodoSectionList {
   @Builder
   modifyDialog() {
     Column({ space: 18 }) {
-      // Mock: DatePickerUpdater 已删除（第二十五组）
-      // DatePickerUpdater({ selectedTime: new Date() })
+      DatePickerUpdater({ selectedTime: new Date() })
 
       Flex({ justifyContent: FlexAlign.SpaceAround }) {
         Row() {
