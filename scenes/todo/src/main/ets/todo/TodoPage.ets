@@ -3,8 +3,7 @@ import { AvoidArea, TodoItem } from '@ohos_agcit/daily_schedule_component_lib';
 // import { addTodoTaskBuilder } from './builder/AddTodoTaskBuilder';
 import { TodoDataManager } from '../mock/TodoDataManager';
 import { ExtInfo, FilterInfo, TodoListTabInfo } from '../mock/TitleDataManager';
-// Mock: TodoTitleBar 已删除（第二十七组）
-// import { TodoTitleBar } from './components/TodoTitleBar';
+import { TodoTitleBar } from './components/TodoTitleBar';
 // Mock: TodoInfoVM 已删除（第二十六组）
 // import { AddTodoVM, UpdateTodoPlanTimeVM } from '../mock/TodoInfoVM';
 import { TodoSectionList } from './components/TodoSectionList';
@@ -59,14 +58,13 @@ export struct TodoPage {
 
   build() {
     Column() {
-      // Mock: TodoTitleBar 已删除（第二十七组），使用空Row代替
-      Row() {
-        Text($r('app.string.page_todo_title')).fontSize(26).fontWeight(FontWeight.Bolder)
-      }
-      .padding({ 'left': '5%', right: '5%' })
-      .height('7%')
-      .width('100%')
-      .align(Alignment.Center)
+      TodoTitleBar({
+        onSort: () => {
+          this.extInfo.isDescending = !this.extInfo.isDescending
+          this.dataManager.sortTask(this.extInfo.isDescending)
+        }
+      })
+        .align(Alignment.Center)
 
       Stack() {
         if (this.dataManager.allTasks.length !== 0) {
