@@ -8,5 +8,6 @@ export interface SheetCallbacks {
 export interface SectionParam {
   label: string | Resource;
   data: TodoItem[];
+  sectionKind: string;
   isShow: boolean;
 }

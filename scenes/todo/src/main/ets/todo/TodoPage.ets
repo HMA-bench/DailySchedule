@@ -75,24 +75,28 @@ export struct TodoPage {
               {
                 label: $r('app.string.todo_section_today'),
                 data: this.dataManager.todayTasks,
+                sectionKind: 'today',
                 isShow:
                 [StatusFilterEnum.ALL].indexOf(this.todoListTabInfo.statusIndex) !== -1
               },
               {
                 label: $r('app.string.todo_section_tomorrow'),
                 data: this.dataManager.tomorrowTasks,
+                sectionKind: 'tomorrow',
                 isShow:
                 [StatusFilterEnum.ALL].indexOf(this.todoListTabInfo.statusIndex) !== -1
               },
               {
                 label: $r('app.string.todo_section_all'),
                 data: this.dataManager.allNotCompleteTasks,
+                sectionKind: 'all',
                 isShow:
                 [StatusFilterEnum.ALL].indexOf(this.todoListTabInfo.statusIndex) !== -1
               },
               {
                 label: $r('app.string.todo_section_complete'),
                 data: this.dataManager.finishedTasks,
+                sectionKind: 'complete',
                 isShow:
                 this.extInfo.isShowFinished &&
                   [StatusFilterEnum.ALL, StatusFilterEnum.FINISHED].indexOf(this.todoListTabInfo.statusIndex) !== -1
@@ -100,6 +104,7 @@ export struct TodoPage {
               {
                 label: $r('app.string.todo_section_expire'),
                 data: this.dataManager.expiredTasks,
+                sectionKind: 'expire',
                 isShow:
                 [StatusFilterEnum.ALL, StatusFilterEnum.EXPIRED].indexOf(this.todoListTabInfo.statusIndex) !== -1
               }
