@@ -1,9 +1,11 @@
 import abilityTest from './Ability.test';
 import todoPageUITest from './TodoPage.test';
 import todoSectionListUITest from './TodoSectionList.test';
+import todoSectionUITest from './TodoSection_UI.test';
 
 export default function testsuite() {
   abilityTest();
   todoPageUITest();
   todoSectionListUITest();
+  todoSectionUITest();
 }

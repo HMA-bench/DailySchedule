@@ -1,6 +1,5 @@
 import { TodoDataManager } from '../../mock/TodoDataManager';
-// Mock: TodoSection 已删除（第二十七组）
-// import { TodoSection } from '../components/TodoSection';
+import { TodoSection } from '../components/TodoSection';
 import { ExtInfo, FilterInfo } from '../../mock/TitleDataManager';
 import { SectionParam } from '../../types/Types';
 import { AppStorageV2 } from '@kit.ArkUI';
@@ -40,11 +39,13 @@ export struct TodoSectionList {
       Column() {
         ForEach(this.params, (item: SectionParam, index: number) => {
           if (item.isShow) {
-            // Mock: TodoSection 已删除（第二十七组），使用空Column代替
-            Column() {
-              Text(item.label)
-            }
-            .width('100%')
+            TodoSection({
+              label: item.label,
+              todoItems: item.data,
+              sectionKind: item.sectionKind,
+              maxLen: this.maxLen,
+              // Mock: UpdateTodoPlanTimeVM 已删除（第二十六组），移除修改功能
+            }).id(`todo_section_${item.sectionKind}`)
           }
         }, (item: SectionParam) => JSON.stringify(item))
       }
