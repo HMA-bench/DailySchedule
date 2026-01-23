@@ -1,7 +1,6 @@
 import { SheetCallbacks } from '../../types/Types';
 import { DatePickerComponent } from '../components/DateTimePicker';
-// Mock: MenuBuilder 已删除（第二十三组）
-// import { menuBuilder } from '../builder/MenuBuilder';
+import { menuBuilder } from '../builder/MenuBuilder';
 import { CustomIcon } from '@ohos_agcit/daily_schedule_component_lib';
 import { AddTodoVM } from '../../mock/TodoInfoVM'
 
@@ -16,7 +15,7 @@ export function addTodoTaskBuilder(callbacks: SheetCallbacks) {
 @ComponentV2
 export struct AddTodoTaskSheet {
   vm: AddTodoVM = AddTodoVM.instance
-  @Param showRemind: boolean = false
+  @Param showRemind: boolean = true
   @Param onConfirm: () => void = () => {
   };
   @Param onClose: () => void = () => {
@@ -155,14 +154,14 @@ export struct AddTodoTaskSheet {
                 .margin({ right: 5 })
               Image($r("app.media.icon_arrow_bottom")).height(6).width(8)
             }
-            // Mock: menuBuilder 已删除（第二十三组），移除bindMenu
-            // .bindMenu(menuBuilder(this.repetitionMenuItems, (newIndex: number) => {
-            //   if (newIndex === 3) {
-            //     this.showRepeat = true;
-            //     return;
-            //   }
-            //   this.vm.repetitionType = newIndex;
-            // }))
+            .id('repeat_menu_trigger')
+            .bindMenu(menuBuilder(this.repetitionMenuItems, (newIndex: number) => {
+              if (newIndex === 3) {
+                this.showRepeat = true;
+                return;
+              }
+              this.vm.repetitionType = newIndex;
+            }))
           }.layoutWeight(1)
           .justifyContent(FlexAlign.End)
         }
@@ -189,13 +188,14 @@ export struct AddTodoTaskSheet {
                 .margin({ right: 5 })
               Image($r("app.media.icon_arrow_bottom")).height(6).width(8)
             }
-            // Mock: menuBuilder 已删除（第二十三组），移除bindMenu
-            // .bindMenu(menuBuilder(this.remindMenuItems, (newIndex: number) => {
-            //   this.vm.reminderType = newIndex
-            // }))
+            .id('remind_menu_trigger')
+            .bindMenu(menuBuilder(this.remindMenuItems, (newIndex: number) => {
+              this.vm.reminderType = newIndex
+            }))
           }
           .height('8%')
           .width('100%')
+          .id('remind_option_row')
         }
       }
       .borderRadius(16)
@@ -216,10 +216,10 @@ export struct AddTodoTaskSheet {
             .margin({ right: 5 })
           Image($r("app.media.icon_arrow_bottom")).height(6).width(8)
         }
-        // Mock: menuBuilder 已删除（第二十三组），移除bindMenu
-        // .bindMenu(menuBuilder(this.priorityMenuItems, (newIndex: number) => {
-        //   this.vm.priorityType = newIndex
-        // }))
+        .id('priority_menu_trigger')
+        .bindMenu(menuBuilder(this.priorityMenuItems, (newIndex: number) => {
+          this.vm.priorityType = newIndex
+        }))
       }
       .width('90%')
       .height('8%')

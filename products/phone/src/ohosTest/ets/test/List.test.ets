@@ -7,6 +7,7 @@ import addTodoTaskUITest from './AddTodoTask_UI.test';
 import dateTimePickerUITest from './DateTimePicker_UI.test';
 import filterSelectUITest from './FilterSelect_UI.test';
 import leftSwipeButtonUITest from './LeftSwipeButton_UI.test';
+import menuBuilderUITest from './MenuBuilder_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -18,4 +19,5 @@ export default function testsuite() {
   dateTimePickerUITest();
   filterSelectUITest();
   leftSwipeButtonUITest();
+  menuBuilderUITest();
 }
