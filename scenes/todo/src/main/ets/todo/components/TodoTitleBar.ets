@@ -1,5 +1,4 @@
-// Mock: FilterSelectBuilder 已删除（第二十四组）
-// import { filterSelectBuilder } from '../builder/FilterSelectBuilder';
+import { filterSelectBuilder } from '../builder/FilterSelectBuilder';
 import { TodoDataManager } from '../../mock/TodoDataManager';
 import { ExtInfo, FilterInfo, TodoListTabInfo } from '../../mock/TitleDataManager';
 
@@ -10,7 +9,6 @@ export struct TodoTitleBar {
   todoListTabInfo: TodoListTabInfo = TodoListTabInfo.instance
   extInfo: ExtInfo = ExtInfo.instance
   @Local isShowFilterSheet: boolean = false;
-  @Local isShowMockFilterSheet: boolean = false;
   @Param onSort: () => void = () => {
   }
 
@@ -18,29 +16,29 @@ export struct TodoTitleBar {
     Row() {
       Text($r('app.string.page_todo_title')).fontSize(26).fontWeight(FontWeight.Bolder)
       Blank()
-      // Mock: FilterSelectBuilder 已删除（第二十四组），移除筛选功能
-      // Image($r('app.media.icon_filter'))
-      //   .height(40)
-      //   .width(40)
-      //   .margin({ right: 5 })
-      //   .onClick(() => this.isShowFilterSheet = !this.isShowFilterSheet)
-      //   .bindSheet($$this.isShowFilterSheet, filterSelectBuilder({
-      //     onConfirm: () => {
-      //       this.todoListTabInfo.statusIndex = this.filterInfo.statusIndex
-      //       this.todoListTabInfo.priorityIndex = this.filterInfo.priorityIndex
-      //       this.dataManager.onAllTasksChange()
-      //       this.isShowFilterSheet = !this.isShowFilterSheet
-      //     },
-      //     onClose: () => this.isShowFilterSheet = !this.isShowFilterSheet
-      //   }
-      //   ), {
-      //     height: SheetSize.FIT_CONTENT,
-      //     preferType:
-      //     SheetType.BOTTOM,
-      //     showClose:
-      //     false
-      //   }
-      //   )
+      Image($r('app.media.icon_filter'))
+        .height(40)
+        .width(40)
+        .margin({ right: 5 })
+        .id('icon_filter_button')
+        .onClick(() => this.isShowFilterSheet = !this.isShowFilterSheet)
+        .bindSheet($$this.isShowFilterSheet, filterSelectBuilder({
+          onConfirm: () => {
+            this.todoListTabInfo.statusIndex = this.filterInfo.statusIndex
+            this.todoListTabInfo.priorityIndex = this.filterInfo.priorityIndex
+            this.dataManager.onAllTasksChange()
+            this.isShowFilterSheet = !this.isShowFilterSheet
+          },
+          onClose: () => this.isShowFilterSheet = !this.isShowFilterSheet
+        }
+        ), {
+          height: SheetSize.FIT_CONTENT,
+          preferType:
+          SheetType.BOTTOM,
+          showClose:
+          false
+        }
+        )
       Image($r('app.media.icon_more')).height(40).width(40)
         .id('icon_more_button')
         .bindMenu(this.MenuBuilder())
