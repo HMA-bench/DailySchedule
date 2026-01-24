@@ -6,8 +6,7 @@ export { FormatUtil } from './src/main/ets/utils/FormatUtil'
 
 export { CommonConstants } from './src/main/ets/constants/CommonContants'
 
-// Mock: MonthWeekCalendar 组件已删除（第二十组）
-// export { MonthWeekCalendar } from './src/main/ets/views/MonthWeekCalendar'
+export { MonthWeekCalendar } from './src/main/ets/views/MonthWeekCalendar'
 
 // Mock: YearCalendar 组件已删除（第十九组）
 // export { YearCalendar } from './src/main/ets/views/YearCalendar'

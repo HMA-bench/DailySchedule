@@ -8,6 +8,7 @@ import dateTimePickerUITest from './DateTimePicker_UI.test';
 import filterSelectUITest from './FilterSelect_UI.test';
 import leftSwipeButtonUITest from './LeftSwipeButton_UI.test';
 import menuBuilderUITest from './MenuBuilder_UI.test';
+import monthWeekCalendarUITest from './MonthWeekCalendar_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -20,4 +21,5 @@ export default function testsuite() {
   filterSelectUITest();
   leftSwipeButtonUITest();
   menuBuilderUITest();
+  monthWeekCalendarUITest();
 }

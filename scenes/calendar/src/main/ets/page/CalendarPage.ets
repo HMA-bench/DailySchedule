@@ -1,8 +1,7 @@
 // Mock: SegmentButton 和 TimelineBar 组件已被删除（第十八组）
 // Mock: YearCalendar 组件已删除（第十九组）
-// Mock: MonthWeekCalendar 组件已删除（第二十组）
 import { CalendarButtonType } from '../types/Types';
-import { CalendarVM, ViewTypeEnum } from 'calendar_component';
+import { CalendarVM, MonthWeekCalendar, ViewTypeEnum } from 'calendar_component';
 import { LayoutUtil } from '../utils/LayoutUtil';
 import { TimeLineConstants } from '../constant/CalendarConstant';
 import { TodoDataManager, TodoSectionList } from '@ohos_agcit/daily_schedule_todo';
@@ -223,14 +222,16 @@ export struct CalendarPage {
           .visibility(this.vm.viewType === ViewTypeEnum.YEAR ? Visibility.Visible : Visibility.None)
 
         // 月周视图
-        // Mock: MonthWeekCalendar 组件已删除（第二十组），使用 Text 占位
-        Text('月周日历组件（已删除）')
-          .width('100%')
-          .height(300)
-          .textAlign(TextAlign.Center)
-          .fontSize(14)
-          .fontColor($r('sys.color.font_secondary'))
-          .backgroundColor($r('sys.color.interactive_pressed'))
+        MonthWeekCalendar({
+          selectedStyle: 'circle',
+          startWeekday: 'sunday',
+          isShowLunar: this.isShowLunar,
+          selectedColor: $r('sys.color.multi_color_04'),
+          todoData: this.todoData,
+          onChangeDay: (date: Date) => {
+            this.refreshTodayTodoData(date)
+          }
+        })
           .visibility(this.vm.viewType !== ViewTypeEnum.YEAR ? Visibility.Visible : Visibility.None)
       }
       .padding({
