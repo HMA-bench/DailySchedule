@@ -2,10 +2,9 @@ import { webview } from '@kit.ArkWeb';
 import { ObjectUtil } from '@ohos_agcit/daily_schedule_utils';
 import {  MainEntryVM } from '@ohos_agcit/daily_schedule_common_lib';
 
-// Mock: PrivacyAgreement, PrivacyAgreementBuilder (eighth group: privacy agreement and privacy setting pages)
 @Builder
 export function PrivacyAgreementBuilder() {
-  Text('Mock PrivacyAgreement')
+  PrivacyAgreement();
 }
 
 @ComponentV2
@@ -13,16 +12,23 @@ export struct PrivacyAgreement {
   vm: MainEntryVM = MainEntryVM.instance;
   @Consumer('appPathStack') appPathStack: NavPathStack = new NavPathStack()
   controller: webview.WebviewController = new webview.WebviewController();
+  privacyAgreementPath : string = this.getUIContext().getHostContext()!.
+    resourceManager.getStringSync($r('app.string.privacyAgreementPath'));
 
   build() {
     NavDestination() {
-      Column() {
-        Text('Mock PrivacyAgreement Component')
-      }
-      .height('100%')
-      .width('100%')
+      Web({ src: this.privacyAgreementPath, controller: this.controller })
+        .verticalScrollBarAccess(false)
+        .fileAccess(false)
+        .geolocationAccess(false)
     }
     .hideTitleBar(true)
+    .onReady((cxt: NavDestinationContext) => {
+      let param = cxt.pathInfo.param as Record<string, Object>;
+      if (ObjectUtil.isNotNull(param)) {
+        this.privacyAgreementPath = param.protocolUrl as string;
+      }
+    })
     .onBackPressed(() => {
       this.vm.navStack.pop();
       return true;

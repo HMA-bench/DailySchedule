@@ -45,7 +45,7 @@ export struct Setting {
                 }              },
               text2: '隐私设置',
               text2Click: () => {
-                // Mock: PrivacySetting (eighth group: privacy agreement and privacy setting pages)
+                this.vm.navStack.pushPathByName('PrivacySetting', undefined);
               },
             });
 

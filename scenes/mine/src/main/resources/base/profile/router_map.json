@@ -26,6 +26,16 @@
       "buildFunction": "FeedbackRecordPageBuilder"
     },
     {
+      "name": "PrivacyAgreement",
+      "pageSourceFile": "src/main/ets/mine/PrivacyAgreement.ets",
+      "buildFunction": "PrivacyAgreementBuilder"
+    },
+    {
+      "name": "PrivacySetting",
+      "pageSourceFile": "src/main/ets/mine/PrivacySetting.ets",
+      "buildFunction": "PrivacySettingBuilder"
+    },
+    {
       "name": "Setting",
       "pageSourceFile": "src/main/ets/mine/Setting.ets",
       "buildFunction": "SettingBuilder"
