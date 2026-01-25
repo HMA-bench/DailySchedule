@@ -1,6 +1,6 @@
 export { AggregatedLogin } from './src/main/ets/components/AggregatedLogin';
 
-// Deleted: LoginSheetUtils, LoginInfoOptions (second group: login sheet utils and aggregated login page container)
+export { LoginSheetUtils, LoginInfoOptions } from './src/main/ets/utils/LoginSheetUtils';
 
 export { LoginType, LoginChannelType } from './src/main/ets/common/Constant';
 

@@ -8,15 +8,10 @@ import { hilog } from '@kit.PerformanceAnalysisKit';
 import { LoginChannelType, LoginErrorCode, LoginType } from '../common/Constant';
 import { Channel, ExtraInfo, LoginParams, NavParam, PrivacyContent } from '../model/Index';
 import { ApiController, LoginEventDispatcher } from '../utils/Utils';
-// Deleted: import { LoginSheetUtils } from '../utils/LoginSheetUtils' (second group: login sheet utils and aggregated login page container)
+import { LoginSheetUtils } from '../utils/LoginSheetUtils';
 import { OnWXResp, wxEventHandler } from '../utils/WXApiUtils';
 import { UserInfo } from '../model/UserInfo';
 import { MainEntryVM } from '@ohos_agcit/daily_schedule_common_lib';
-
-// Mock: LoginSheetUtils (second group: login sheet utils and aggregated login page container)
-export class LoginSheetUtils {
-  static close() {}
-}
 
 
 @ObservedV2
@@ -207,7 +202,7 @@ export class AggregatedLoginVM {
 
       // 关闭登录界面
       if (this.isSheet && this.autoSheet) {
-        // Mock: LoginSheetUtils.close() (second group: login sheet utils and aggregated login page container)
+        LoginSheetUtils.close();
       }
       this.vm.navStack.pop();
       this.vm.navStack.pop();

@@ -2,21 +2,9 @@ import { Channel, NavParam, PrivacyContent } from '../model/Index';
 import { Constants, LoginType } from '../common/Constant';
 import { AggregatedLoginVM } from '../viewmodel/AggregatedLoginVM';
 // Deleted: import { AgreePrivacyBox } from './AgreePrivacyBox' (first group: login auxiliary components)
-// Deleted: import { LoginSheetUtils } from '../utils/LoginSheetUtils' (second group: login sheet utils and aggregated login page container)
+import { LoginSheetUtils } from '../utils/LoginSheetUtils';
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
 import { AppStorageV2 } from '@kit.ArkUI';
-
-// Mock: LoginSheetUtils (second group: login sheet utils and aggregated login page container)
-export class LoginSheetParams {
-  height: number = 0;
-  sheetType: SheetType = SheetType.BOTTOM;
-}
-
-export class LoginSheetUtils {
-  static sheetParams: LoginSheetParams = new LoginSheetParams();
-  static open() {}
-  static close() {}
-}
 
 // Mock: AgreePrivacyBox (first group: login auxiliary components)
 @ComponentV2
