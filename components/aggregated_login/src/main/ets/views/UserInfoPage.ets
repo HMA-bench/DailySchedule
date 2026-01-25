@@ -1,18 +1,9 @@
 import { FunctionalButton, functionalButtonComponentManager } from '@kit.ScenarioFusionKit';
 import { UserInfo } from '../model/UserInfo';
-// Deleted: import { rightArrow } from '../components/RightArrow' (first group: login auxiliary components)
+import { rightArrow } from '../components/RightArrow';
 import { AppStorageV2, promptAction } from '@kit.ArkUI';
 import {  MainEntryVM } from '@ohos_agcit/daily_schedule_common_lib';
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
-
-// Mock: rightArrow (first group: login auxiliary components)
-@Builder
-function rightArrow() {
-  SymbolGlyph($r('sys.symbol.chevron_right'))
-    .fontColor([$r('sys.color.ohos_id_color_foreground')])
-    .opacity(0.3)
-    .fontSize('24vp');
-}
 
 
 @Builder

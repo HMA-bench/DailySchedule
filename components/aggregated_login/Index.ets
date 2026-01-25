@@ -12,5 +12,5 @@ export { wxEventHandler } from './src/main//ets/utils/WXApiUtils';
 
 export { UserInfo } from './src/main/ets/model/UserInfo';
 
-// Deleted: rightArrow (first group: login auxiliary components)
+export { rightArrow } from './src/main/ets/components/RightArrow'
 

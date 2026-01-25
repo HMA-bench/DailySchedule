@@ -1,40 +1,10 @@
-import { Channel, NavParam, PrivacyContent } from '../model/Index';
+import { Channel, NavParam } from '../model/Index';
 import { Constants, LoginType } from '../common/Constant';
 import { AggregatedLoginVM } from '../viewmodel/AggregatedLoginVM';
-// Deleted: import { AgreePrivacyBox } from './AgreePrivacyBox' (first group: login auxiliary components)
+import { AgreePrivacyBox } from './AgreePrivacyBox';
 import { LoginSheetUtils } from '../utils/LoginSheetUtils';
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
 import { AppStorageV2 } from '@kit.ArkUI';
-
-// Mock: AgreePrivacyBox (first group: login auxiliary components)
-@ComponentV2
-struct AgreePrivacyBox {
-  @Local vm: AggregatedLoginVM = AggregatedLoginVM.getInstance(false);
-  @Param themeColor: ResourceColor = '#0A59F7';
-  @Param privacyContent: PrivacyContent[] = []
-  @Param routerModule: NavPathStack = new NavPathStack()
-  @Param isSheet: boolean = false;
-  @Param sheetType: SheetType = SheetType.BOTTOM;
-
-  build() {
-    Row({ space: 12 }) {
-      Checkbox({ name: 'privacyCheckbox', group: 'privacyCheckboxGroup' })
-        .width(20)
-        .height(20)
-        .selectedColor(this.themeColor)
-        .select(this.vm.isSelected)
-        .enabled(this.vm.enableStatus)
-        .id('privacy_checkbox')
-        .onChange((value: boolean) => {
-          this.vm.agreePrivacyChange(value);
-        });
-
-      Text('Mock Privacy Agreement')
-        .fontSize($r('sys.float.Body_S'))
-        .fontColor($r('sys.color.font_secondary'))
-    }
-  }
-}
 
 @Builder
 export function OtherLoginPageBuilder() {

@@ -3,16 +3,7 @@ import { SettingController } from '../controller/SettingController';
 import { BusinessError } from '@kit.BasicServicesKit';
 import { setAutoColorMode, setDarkColorMode, setLightColorMode, ThemeController } from '../controller/ThemeController';
 import { ConfigurationConstant } from '@kit.AbilityKit';
-// Deleted: import { rightArrow } from 'aggregated_login' (first group: login auxiliary components)
-
-// Mock: rightArrow (first group: login auxiliary components)
-@Builder
-function rightArrow() {
-  SymbolGlyph($r('sys.symbol.chevron_right'))
-    .fontColor([$r('sys.color.ohos_id_color_foreground')])
-    .opacity(0.3)
-    .fontSize('24vp');
-}
+import { rightArrow } from 'aggregated_login';
 
 @ComponentV2
 export struct SingleArrow {

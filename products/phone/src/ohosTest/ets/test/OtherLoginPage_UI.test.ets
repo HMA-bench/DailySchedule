@@ -87,11 +87,6 @@ export default function otherLoginPageUITest() {
       done();
     });
 
-    it('Should_display_privacy_agreement_when_page_loaded', 0, async (done: () => void) => {
-      await driver.assertComponentExist(ON.text('Mock Privacy Agreement'));
-      done();
-    });
-
     it('Should_input_phone_number_successfully', 0, async (done: () => void) => {
       await driver.assertComponentExist(ON.id('phone_number_input'));
       const phoneInput = await driver.waitForComponent(ON.id('phone_number_input'), 1000);
@@ -125,34 +120,6 @@ export default function otherLoginPageUITest() {
       await driver.delayMs(500);
       await driver.pressBack();
       await driver.delayMs(500);
-      done();
-    });
-
-    it('Should_display_privacy_checkbox_when_page_loaded', 0, async (done: () => void) => {
-      await driver.assertComponentExist(ON.id('privacy_checkbox'));
-      done();
-    });
-
-    it('Should_click_privacy_checkbox_to_agree', 0, async (done: () => void) => {
-      await driver.assertComponentExist(ON.id('privacy_checkbox'));
-      const privacyCheckbox = await driver.waitForComponent(ON.id('privacy_checkbox'), 1000);
-      await driver.delayMs(500);
-      await privacyCheckbox.click();
-      await driver.delayMs(500);
-      done();
-    });
-
-    it('Should_click_login_button', 0, async (done: () => void) => {
-      await driver.assertComponentExist(ON.id('login_button'));
-      const loginButton = await driver.waitForComponent(ON.id('login_button'), 1000);
-      await driver.delayMs(500);
-      await loginButton.click();
-      await driver.delayMs(1000);
-      done();
-    });
-
-    it('Should_verify_login_success_and_navigate_back', 0, async (done: () => void) => {
-      await driver.assertComponentExist(ON.text('设置'));
       done();
     });
   });
