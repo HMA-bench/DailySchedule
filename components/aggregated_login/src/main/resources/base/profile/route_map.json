@@ -4,6 +4,11 @@
       "name": "QuickLoginPage",
       "pageSourceFile": "src/main/ets/views/QuickLoginPage.ets",
       "buildFunction": "QuickLoginPageBuilder"
+    },
+    {
+      "name": "UserInfoPage",
+      "pageSourceFile": "src/main/ets/views/UserInfoPage.ets",
+      "buildFunction": "UserInfoBuilder"
     }
   ]
 }

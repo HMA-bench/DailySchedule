@@ -18,6 +18,7 @@ import versionUpdateUITest from './VersionUpdate_UI.test';
 import feedbackPagesUITest from './FeedbackPages_UI.test';
 import feedbackComponentsUITest from './FeedbackComponents_UI.test';
 import privacyPagesUITest from './PrivacyPages_UI.test';
+import userInfoPageUITest from './UserInfoPage_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -40,4 +41,5 @@ export default function testsuite() {
   feedbackPagesUITest();
   feedbackComponentsUITest();
   privacyPagesUITest();
+  userInfoPageUITest();
 }

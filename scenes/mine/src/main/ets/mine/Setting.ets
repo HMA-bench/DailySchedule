@@ -7,7 +7,6 @@ import { AppStorageV2, ComponentContent } from '@kit.ArkUI';
 import { checkUpdate, findNewVersion, Params } from 'check_app_update';
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
 import { SettingViewModel } from './SettingViewModel';
-import { BusinessError } from '@kit.BasicServicesKit';
 
 @Builder
 export function SettingBuilder() {
