@@ -18,5 +18,9 @@ export interface MinePageCommonService{
 
 export const COMMON_SERVICE: Array<MinePageCommonService> = [
   // Mock: 意见反馈功能已删除 (tenth group: feedback function pages)
-  // Mock: 设置功能已删除 (fourteenth group: setting page and VM)
+  {
+    icon: 'app.media.app_setting',
+    label: '设置',
+    nextPage: 'Setting'
+  }
 ]

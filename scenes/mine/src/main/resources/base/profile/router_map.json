@@ -4,6 +4,11 @@
       "name": "MinePage",
       "pageSourceFile": "src/main/ets/mine/MinePage.ets",
       "buildFunction": "MinePageBuilder"
+    },
+    {
+      "name": "Setting",
+      "pageSourceFile": "src/main/ets/mine/Setting.ets",
+      "buildFunction": "SettingBuilder"
     }
   ]
 }
