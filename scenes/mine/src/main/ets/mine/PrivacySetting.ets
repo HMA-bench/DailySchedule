@@ -1,6 +1,6 @@
 import { BreakpointType, GlobalInfoModel, readDataFromRawFile } from '@ohos_agcit/daily_schedule_utils';
 import { AppStorageV2 } from '@kit.ArkUI';
-// Mock: MergeArrow (fifteenth group: mine page setting components)
+import { MergeArrow } from '../components/SettingComponents';
 import {  MainEntryVM } from '@ohos_agcit/daily_schedule_common_lib';
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
 
