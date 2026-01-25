@@ -2,7 +2,7 @@ import { BreakpointType, GlobalInfoModel } from '@ohos_agcit/daily_schedule_util
 import { UserInfo } from 'aggregated_login';
 import {  MainEntryVM } from '@ohos_agcit/daily_schedule_common_lib';
 import { AppStorageV2 } from '@kit.ArkUI';
-// Mock: ContactItem, MineItem (sixteenth group: mine page list item components)
+import { ContactItem, MineItem } from '../components/MineItem';
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
 import { COMMON_SERVICE, MinePageCommonService } from '../constants/MineUiConstants';
 
@@ -66,9 +66,29 @@ export struct MinePage {
             }
           });
 
-          // Mock: MineItem, ContactItem components (sixteenth group: mine page list item components)
           Column() {
-            Text('Mock MineItem and ContactItem')
+            ForEach(COMMON_SERVICE, (item: MinePageCommonService, index: number) => {
+              MineItem({
+                commonService: item,
+                appPathStack: this.appPathStack
+              })
+
+              if (index < COMMON_SERVICE.length - 1) {
+                Divider()
+                  .margin({ left: 12, right: 12 })
+              }
+            },(item: MinePageCommonService)=>JSON.stringify(item))
+
+            Divider()
+              .margin({ left: 12, right: 12 })
+
+            ContactItem({
+              commonService: {
+                icon: 'app.media.app_kefu',
+                label: '联系客服',
+              },
+              appPathStack: this.appPathStack
+            })
           }
           .height(190)
           .width('100%')
