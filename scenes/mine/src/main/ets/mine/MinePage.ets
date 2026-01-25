@@ -1,0 +1,107 @@
+import { BreakpointType, GlobalInfoModel } from '@ohos_agcit/daily_schedule_utils';
+import { UserInfo } from 'aggregated_login';
+import {  MainEntryVM } from '@ohos_agcit/daily_schedule_common_lib';
+import { AppStorageV2 } from '@kit.ArkUI';
+// Mock: ContactItem, MineItem (sixteenth group: mine page list item components)
+import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
+import { COMMON_SERVICE, MinePageCommonService } from '../constants/MineUiConstants';
+
+@Builder
+export function MinePageBuilder() {
+  MinePage();
+}
+
+@ComponentV2
+export struct MinePage {
+  vm: MainEntryVM = MainEntryVM.instance;
+  @Consumer('appPathStack') appPathStack: NavPathStack = new NavPathStack();
+  private userInfo: UserInfo = UserInfo.instance;
+  @Local avoidArea: AvoidArea = AppStorageV2.connect(AvoidArea, () => new AvoidArea(0, 0))!;
+  @Local globalInfo: GlobalInfoModel =
+    AppStorageV2.connect<GlobalInfoModel>(GlobalInfoModel, () => new GlobalInfoModel())!;
+
+  @Builder
+  titleBar() {
+    Row() {
+      Text('我的')
+        .fontSize(26)
+        .fontWeight(FontWeight.Bold)
+        .width('100%')
+        .textAlign(TextAlign.Start)
+        .id('mine_title');
+    }
+    .height('5%')
+    .width('100%')
+    .margin({bottom:16})
+  }
+
+  build() {
+    Column(){
+      this.titleBar();
+      Scroll() {
+        Column() {
+          Row() {
+            Image(this.userInfo.userAvatar)
+              .width(56)
+              .height(56)
+              .margin({ left: 12 })
+
+            Text(this.userInfo.userName)
+              .fontSize($r('sys.float.Subtitle_L'))
+              .fontColor($r('sys.color.font_primary'))
+              .fontWeight(FontWeight.Medium)
+              .margin({ left: 12 })
+              .id('user_name_text')
+          }
+          .width('100%')
+          .height(72)
+          .backgroundColor($r('sys.color.comp_background_list_card'))
+          .borderRadius(16)
+          .id('user_info_card')
+          .onClick(async () => {
+            if (this.userInfo.isLogin) {
+              this.vm.navStack.pushPathByName('UserInfoPage', undefined);
+            } else {
+              this.vm.navStack.pushPathByName('QuickLoginPage', undefined);
+            }
+          });
+
+          // Mock: MineItem, ContactItem components (sixteenth group: mine page list item components)
+          Column() {
+            Text('Mock MineItem and ContactItem')
+          }
+          .height(190)
+          .width('100%')
+          .backgroundColor($r('sys.color.comp_background_list_card'))
+          .borderRadius(16)
+          .margin({ top: 12 })
+          .id('mock_area')
+        }
+        .width('100%')
+      }
+      .scrollBar(BarState.Off)
+      .edgeEffect(EdgeEffect.Spring)
+    }
+    .width('100%')
+    .height('100%')
+    .padding(new BreakpointType<Padding>({
+      sm: {
+        top: 10,
+        left: $r('sys.float.padding_level8'),
+        right: $r('sys.float.padding_level8'),
+      },
+      md: {
+        top: 10,
+        left: $r('sys.float.padding_level12'),
+        right: $r('sys.float.padding_level12'),
+      },
+      lg: {
+        top: 10,
+        left: $r('sys.float.padding_level16'),
+        right: $r('sys.float.padding_level16'),
+      },
+    }).getValue(this.globalInfo.currentBreakpoint))
+    .padding({left:'5%', top: px2vp(this.avoidArea.topRectHeight), right:'5%'})
+    .backgroundColor($r('sys.color.background_secondary'))
+  }
+}

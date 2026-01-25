@@ -1,1 +1,1 @@
-// Mock: MinePage deleted (seventeenth group: mine main page)
+export { MinePage } from './src/main/ets/mine/MinePage';

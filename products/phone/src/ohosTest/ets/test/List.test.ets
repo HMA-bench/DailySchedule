@@ -10,6 +10,7 @@ import leftSwipeButtonUITest from './LeftSwipeButton_UI.test';
 import menuBuilderUITest from './MenuBuilder_UI.test';
 import monthWeekCalendarUITest from './MonthWeekCalendar_UI.test';
 import calendarComponentsUITest from './CalendarComponents_UI.test';
+import minePageUITest from './MinePage_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -24,4 +25,5 @@ export default function testsuite() {
   menuBuilderUITest();
   monthWeekCalendarUITest();
   calendarComponentsUITest();
+  minePageUITest();
 }

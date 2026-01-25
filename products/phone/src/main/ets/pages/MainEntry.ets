@@ -3,7 +3,7 @@ import { TAB_LIST } from '../constants/Constants';
 import { TabListItem } from '../types/Types';
 import { TodoPage } from '@ohos_agcit/daily_schedule_todo';
 import { CalendarPage } from '@ohos_agcit/daily_schedule_calendar';
-// Mock: MinePage deleted (seventeenth group: mine main page)
+import { MinePage } from '@ohos_agcit/daily_schedule_mine';
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
 import { AppStorageV2 } from '@kit.ArkUI';
 
@@ -33,8 +33,7 @@ struct MainEntry {
           .tabBar(this.tabBarBuilder(TAB_LIST[1], 1));
 
           TabContent() {
-            // Mock: MinePage deleted (seventeenth group: mine main page)
-            Text('Mock MinePage')
+            MinePage()
           }
           .tabBar(this.tabBarBuilder(TAB_LIST[2], 2));
         }
