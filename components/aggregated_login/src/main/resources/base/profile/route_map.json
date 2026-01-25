@@ -6,6 +6,11 @@
       "buildFunction": "OtherLoginPageBuilder"
     },
     {
+      "name": "AggregatedLogin",
+      "pageSourceFile": "src/main/ets/components/AggregatedLogin.ets",
+      "buildFunction": "AggregatedLoginBuilder"
+    },
+    {
       "name": "QuickLoginPage",
       "pageSourceFile": "src/main/ets/views/QuickLoginPage.ets",
       "buildFunction": "QuickLoginPageBuilder"
