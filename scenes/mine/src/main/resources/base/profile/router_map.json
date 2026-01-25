@@ -6,6 +6,11 @@
       "buildFunction": "MinePageBuilder"
     },
     {
+      "name": "AboutUs",
+      "pageSourceFile": "src/main/ets/mine/AboutUs.ets",
+      "buildFunction": "AboutUsBuilder"
+    },
+    {
       "name": "Setting",
       "pageSourceFile": "src/main/ets/mine/Setting.ets",
       "buildFunction": "SettingBuilder"

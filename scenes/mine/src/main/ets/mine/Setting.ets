@@ -60,7 +60,7 @@ export struct Setting {
               },
               text3: '关于我们',
               text3Click: () => {
-                // Mock: AboutUs (thirteenth group: about us page)
+                this.vm.navStack.pushPathByName('AboutUs', undefined);
               },
             });
 

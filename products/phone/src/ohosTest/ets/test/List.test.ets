@@ -13,6 +13,7 @@ import calendarComponentsUITest from './CalendarComponents_UI.test';
 import minePageUITest from './MinePage_UI.test';
 import mineListItemsUITest from './MineListItems_UI.test';
 import settingUITest from './Setting_UI.test';
+import aboutUsUITest from './AboutUs_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -30,4 +31,5 @@ export default function testsuite() {
   minePageUITest();
   mineListItemsUITest();
   settingUITest();
+  aboutUsUITest();
 }
