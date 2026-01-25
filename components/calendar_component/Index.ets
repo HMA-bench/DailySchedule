@@ -8,8 +8,7 @@ export { CommonConstants } from './src/main/ets/constants/CommonContants'
 
 export { MonthWeekCalendar } from './src/main/ets/views/MonthWeekCalendar'
 
-// Mock: YearCalendar 组件已删除（第十九组）
-// export { YearCalendar } from './src/main/ets/views/YearCalendar'
+export { YearCalendar } from './src/main/ets/views/YearCalendar'
 
 export { CalendarVM } from './src/main/ets/viewmodel/CalendarVM'
 

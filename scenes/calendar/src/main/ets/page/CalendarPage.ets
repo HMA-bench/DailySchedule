@@ -1,7 +1,7 @@
-// Mock: SegmentButton 和 TimelineBar 组件已被删除（第十八组）
-// Mock: YearCalendar 组件已删除（第十九组）
+import { SegmentButton, SegmentController } from './component/SegmentButton';
+import { TimelineBar } from './component/TimelineBar';
 import { CalendarButtonType } from '../types/Types';
-import { CalendarVM, MonthWeekCalendar, ViewTypeEnum } from 'calendar_component';
+import { CalendarVM, MonthWeekCalendar, ViewTypeEnum, YearCalendar } from 'calendar_component';
 import { LayoutUtil } from '../utils/LayoutUtil';
 import { TimeLineConstants } from '../constant/CalendarConstant';
 import { TodoDataManager, TodoSectionList } from '@ohos_agcit/daily_schedule_todo';
@@ -13,23 +13,6 @@ import { Utils } from '../utils/Utils';
 import { ConfigurationConstant } from '@kit.AbilityKit';
 import { BreakpointType, GlobalInfoModel } from '@ohos_agcit/daily_schedule_utils';
 import dayjs from 'dayjs';
-
-// Mock: SegmentController - 原组件已删除（第十八组）
-@ObservedV2
-class SegmentController {
-  @Trace activeIndex: number;
-  @Trace callback: Function | null;
-
-  constructor(activeIndex: number = 0, callback?: Function) {
-    this.activeIndex = activeIndex;
-    this.callback = callback || null;
-  }
-
-  updateActiveIndex(index: number) {
-    this.activeIndex = index;
-    this.callback && this.callback(index)
-  }
-}
 
 @ComponentV2
 export struct CalendarPage {
@@ -183,15 +166,20 @@ export struct CalendarPage {
 
   @Builder
   segmentButton() {
-    // Mock: SegmentButton 组件已删除（第十八组），使用 Text 占位
-    Text('分段按钮（已删除）')
-      .width('90%')
-      .height(40)
-      .textAlign(TextAlign.Center)
-      .fontSize(14)
-      .fontColor($r('sys.color.font_secondary'))
-      .backgroundColor($r('sys.color.interactive_pressed'))
-      .borderRadius(24)
+    SegmentButton({
+      tabOptions: this.buttons,
+      activeButtonHeight: 35,
+      buttonHeight: 40,
+      buttonWidth: '90%',
+      buttonRadius: 24,
+      textFontColor: $r('sys.color.font_secondary'),
+      buttonBgColor: $r('sys.color.interactive_pressed'),
+      textActiveFontColor: $r('sys.color.font_primary'),
+      textActiveBgColor: this.themeController.currentColorMode ===
+      ConfigurationConstant.ColorMode.COLOR_MODE_DARK ? $r('sys.color.comp_background_secondary') :
+      $r('sys.color.comp_background_primary'),
+      controller: this.segmentController
+    })
   }
 
   isSettingLunar() {
@@ -211,14 +199,15 @@ export struct CalendarPage {
 
       Column() {
         // 年视图
-        // Mock: YearCalendar 组件已删除（第十九组），使用 Text 占位
-        Text('年历组件（已删除）')
-          .width('100%')
-          .height(300)
-          .textAlign(TextAlign.Center)
-          .fontSize(14)
-          .fontColor($r('sys.color.font_secondary'))
-          .backgroundColor($r('sys.color.interactive_pressed'))
+        YearCalendar({
+          todoData: this.todoData,
+          onClickMonth: (index) => {
+            let newDate = new Date(this.vm.selectDate.year(), index, 1)
+            this.vm.selectDate = dayjs(new Date(this.vm.selectDate.year(), index, 1));
+            this.refreshTodayTodoData(newDate)
+            this.segmentController.updateActiveIndex(1)
+          }
+        })
           .visibility(this.vm.viewType === ViewTypeEnum.YEAR ? Visibility.Visible : Visibility.None)
 
         // 月周视图
@@ -265,13 +254,10 @@ export struct CalendarPage {
             Scroll(this.controller) {
               Column() {
                 Stack({ alignContent: Alignment.TopStart }) {
-                  // Mock: TimelineBar 组件已删除（第十八组），使用 Text 占位
-                  Text('时间线组件（已删除）')
-                    .width('100%')
-                    .height(200)
-                    .textAlign(TextAlign.Center)
-                    .fontSize(14)
-                    .fontColor($r('sys.color.font_secondary'))
+                  TimelineBar({
+                    firstHour: TimeLineConstants.DEFAULT_FIRST_HOUR,
+                    lastHour: TimeLineConstants.DEFAULT_LAST_HOUR
+                  })
                   Column() {
                     ForEach(this.todayTodoItemsInTimeline, (item: TodoItem, index: number) => {
                       TodoCard({
