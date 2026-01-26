@@ -21,6 +21,11 @@
       "buildFunction": "FeedBackPageBuilder"
     },
     {
+      "name": "FeedbackRecordPage",
+      "pageSourceFile": "src/main/ets/mine/FeedbackRecordPage.ets",
+      "buildFunction": "FeedbackRecordPageBuilder"
+    },
+    {
       "name": "Setting",
       "pageSourceFile": "src/main/ets/mine/Setting.ets",
       "buildFunction": "SettingBuilder"

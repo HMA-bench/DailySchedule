@@ -41,6 +41,26 @@ export default function FeedbackComponentsUITest() {
       done();
     });
 
+    it('Should_navigate_to_feedback_record_page', 0, async (done: () => void) => {
+      const feedbackRecord = await driver.waitForComponent(ON.text('反馈记录'), 1000);
+      expect(feedbackRecord !== null).assertTrue();
+      await feedbackRecord.click();
+      await driver.delayMs(1000);
+      done();
+    });
+
+    it('Should_display_empty_state_when_no_feedback_records', 0, async (done: () => void) => {
+      await driver.assertComponentExist(ON.text('您还没有提交反馈记录'));
+      done();
+    });
+
+    it('Should_return_to_feedback_choose_page', 0, async (done: () => void) => {
+      await driver.pressBack();
+      await driver.delayMs(500);
+      await driver.assertComponentExist(ON.text('意见反馈'));
+      done();
+    });
+
     it('Should_navigate_to_feedback_page', 0, async (done: () => void) => {
       const feedbackProblem = await driver.waitForComponent(ON.text('反馈问题'), 1000);
       await feedbackProblem.click();
@@ -193,7 +213,7 @@ export default function FeedbackComponentsUITest() {
       done();
     });
 
-    it('Should_return_to_feedback_choose_page', 0, async (done: () => void) => {
+    it('Should_also_return_to_feedback_choose_page', 0, async (done: () => void) => {
       await driver.pressBack();
       await driver.delayMs(500);
       await driver.assertComponentExist(ON.text('意见反馈'));
