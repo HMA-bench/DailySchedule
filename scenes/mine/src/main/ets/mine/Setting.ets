@@ -4,9 +4,10 @@ import { MainEntryVM } from '@ohos_agcit/daily_schedule_common_lib';
 import { MergeArrow, ThreeMergeArrow } from '../components/SettingComponents';
 import { ThemeController } from '../controller/ThemeController';
 import { AppStorageV2, ComponentContent } from '@kit.ArkUI';
-// Mock: checkUpdate, findNewVersion, Params (twelfth group: version update components)
+import { checkUpdate, findNewVersion, Params } from 'check_app_update';
 import { AvoidArea } from '@ohos_agcit/daily_schedule_component_lib';
 import { SettingViewModel } from './SettingViewModel';
+import { BusinessError } from '@kit.BasicServicesKit';
 
 @Builder
 export function SettingBuilder() {
@@ -51,6 +52,7 @@ export struct Setting {
             ThreeMergeArrow({
               text1: '检测版本',
               text1Click: () => {
+                console.log('[Setting] 检测版本 button clicked');
                 checkUpdateFunc();
               },
               text2: '清除缓存',
@@ -114,11 +116,31 @@ export struct Setting {
   }
 }
 
-// Mock: checkUpdateFunc, showNewVersionDialog (twelfth group: version update components)
+/**
+ * 发现新版本
+ * @param ctx
+ */
 export function checkUpdateFunc() {
-  // Mock implementation
+  checkUpdate(AppUtil.getContext())
+    .then(version => {
+      // 0 不存在新版本， 1 存在新版本
+      if (version === 1) {
+        showNewVersionDialog(version);
+      } else {
+        // mock 新版本
+        showNewVersionDialog(version);
+      }
+    });
 }
 
+/**
+ * 发现新版本弹窗
+ * @param version
+ */
 export function showNewVersionDialog(version: number) {
-  // Mock implementation
+  let contentNode: ComponentContent<object> =
+    new ComponentContent(AppUtil.getUIContext(), wrapBuilder(findNewVersion),
+      new Params(version, themeController.dialogBgWhite));
+  DialogUtil.setOptions({ alignment: DialogAlignment.Center, offset: { dx: 0, dy: 100 } });
+  DialogUtil.openDialog(AppUtil.getUIContext(), contentNode);
 }

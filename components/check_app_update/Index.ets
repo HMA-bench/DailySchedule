@@ -1,2 +1,3 @@
-// Mock: checkUpdate, pullUpAppGallery, findNewVersion (twelfth group: version update components)
+export { checkUpdate, pullUpAppGallery } from './src/main/ets/utils/AppUpdateUtil';
 export { Params } from './src/main/ets/model/Params';
+export { findNewVersion } from './src/main/ets/components/FindNewVersion';

@@ -14,6 +14,7 @@ import minePageUITest from './MinePage_UI.test';
 import mineListItemsUITest from './MineListItems_UI.test';
 import settingUITest from './Setting_UI.test';
 import aboutUsUITest from './AboutUs_UI.test';
+import versionUpdateUITest from './VersionUpdate_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -32,4 +33,5 @@ export default function testsuite() {
   mineListItemsUITest();
   settingUITest();
   aboutUsUITest();
+  versionUpdateUITest();
 }
