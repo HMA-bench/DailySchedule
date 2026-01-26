@@ -16,6 +16,7 @@ import settingUITest from './Setting_UI.test';
 import aboutUsUITest from './AboutUs_UI.test';
 import versionUpdateUITest from './VersionUpdate_UI.test';
 import feedbackPagesUITest from './FeedbackPages_UI.test';
+import feedbackComponentsUITest from './FeedbackComponents_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -36,4 +37,5 @@ export default function testsuite() {
   aboutUsUITest();
   versionUpdateUITest();
   feedbackPagesUITest();
+  feedbackComponentsUITest();
 }
