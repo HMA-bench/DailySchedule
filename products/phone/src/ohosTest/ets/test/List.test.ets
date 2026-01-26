@@ -15,6 +15,7 @@ import mineListItemsUITest from './MineListItems_UI.test';
 import settingUITest from './Setting_UI.test';
 import aboutUsUITest from './AboutUs_UI.test';
 import versionUpdateUITest from './VersionUpdate_UI.test';
+import feedbackPagesUITest from './FeedbackPages_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -34,4 +35,5 @@ export default function testsuite() {
   settingUITest();
   aboutUsUITest();
   versionUpdateUITest();
+  feedbackPagesUITest();
 }

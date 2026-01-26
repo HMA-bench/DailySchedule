@@ -11,6 +11,16 @@
       "buildFunction": "AboutUsBuilder"
     },
     {
+      "name": "FeedBackChoose",
+      "pageSourceFile": "src/main/ets/mine/FeedBackChoose.ets",
+      "buildFunction": "FeedBackChooseBuilder"
+    },
+    {
+      "name": "FeedBackPage",
+      "pageSourceFile": "src/main/ets/mine/FeedBackPage.ets",
+      "buildFunction": "FeedBackPageBuilder"
+    },
+    {
       "name": "Setting",
       "pageSourceFile": "src/main/ets/mine/Setting.ets",
       "buildFunction": "SettingBuilder"

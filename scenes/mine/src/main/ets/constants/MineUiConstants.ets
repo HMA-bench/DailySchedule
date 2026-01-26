@@ -17,7 +17,11 @@ export interface MinePageCommonService{
 }
 
 export const COMMON_SERVICE: Array<MinePageCommonService> = [
-  // Mock: 意见反馈功能已删除 (tenth group: feedback function pages)
+  {
+    icon: 'app.media.app_path',
+    label: '意见反馈',
+    nextPage: 'FeedBackChoose'
+  },
   {
     icon: 'app.media.app_setting',
     label: '设置',
