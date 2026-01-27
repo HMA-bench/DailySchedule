@@ -1,6 +1,11 @@
 {
   "routerMap": [
     {
+      "name": "OtherLoginPage",
+      "pageSourceFile": "src/main/ets/components/OtherLoginPage.ets",
+      "buildFunction": "OtherLoginPageBuilder"
+    },
+    {
       "name": "QuickLoginPage",
       "pageSourceFile": "src/main/ets/views/QuickLoginPage.ets",
       "buildFunction": "QuickLoginPageBuilder"

@@ -20,6 +20,7 @@ import feedbackComponentsUITest from './FeedbackComponents_UI.test';
 import privacyPagesUITest from './PrivacyPages_UI.test';
 import userInfoPageUITest from './UserInfoPage_UI.test';
 import quickLoginPageUITest from './QuickLoginPage_UI.test';
+import otherLoginPageUITest from './OtherLoginPage_UI.test';
 
 export default function testsuite() {
   abilityTest();
@@ -44,4 +45,5 @@ export default function testsuite() {
   privacyPagesUITest();
   userInfoPageUITest();
   quickLoginPageUITest();
+  otherLoginPageUITest();
 }
