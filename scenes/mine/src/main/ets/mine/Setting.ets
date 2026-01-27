@@ -80,8 +80,7 @@ export struct Setting {
                 })
                 .id('logout_button')
                 .onClick(() => {
-                  // Mock: LogOutDialog (third group: logout dialog and protocol web view)
-                  this.userInfo.logOut();
+                  this.vm.navStack.pushPathByName('LogOutDialog', undefined);
                 });
             }
           }
