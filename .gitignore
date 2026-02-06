@@ -1,5 +1,5 @@
 /node_modules
-/oh_modules
+**/oh_modules
 /local.properties
 /.idea
 **/build
@@ -16,3 +16,4 @@
 **/package.json
 .zip
 **/BuildProfile.ets
+/docs
