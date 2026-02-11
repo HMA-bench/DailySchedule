@@ -65,7 +65,7 @@ export default function feedbackPagesUITest() {
     });
 
     it('Should_display_mock_feedback_component', 0, async (done: () => void) => {
-      await driver.assertComponentExist(ON.text('Mock Feedback Component'));
+      await driver.assertComponentExist(ON.id('feedback_component'));
       done();
     });
 
