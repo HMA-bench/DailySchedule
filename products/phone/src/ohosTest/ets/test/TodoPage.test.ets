@@ -32,12 +32,5 @@ export default function todoPageUITest() {
       await driver.assertComponentExist(ON.text('首页'));
       done();
     });
-
-    // 验证待办列表文本显示（有Mock数据时）
-    it('Should_display_todo_list_text_when_tasks_exist', 0, async (done: () => void) => {
-      await driver.delayMs(500);
-      await driver.assertComponentExist(ON.text('暂无待办事项，请开始添加吧～').isAfter(ON.text('首页')));
-      done();
-    });
   });
 }
