@@ -85,7 +85,7 @@ export struct YearCalendar {
                 .onClick(() => {
                   this.onClickMonth(index)
                 })
-              }, (item: DateModelList) => JSON.stringify(item))
+              }, (item: DateModelList): string => item[0].dateStr)
             }
             .columnsTemplate('1fr 1fr 1fr')
             .columnsGap(this.columnGap)
